@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minh Anh — Digital Marketing, Visual Design & UI/UX</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Cấu hình Tailwind cho màu sắc, font chữ và Dark Mode -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Be Vietnam Pro"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF9F6',
+            charcoal: '#1A1A1A',
+            accent: {
+              DEFAULT: '#0F4C5C',
+              light: '#1A6B80',
+              dark: '#38BDF8',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(0, 0, 0, 0.06)',
+            'soft-dark': '0 10px 40px -10px rgba(0, 0, 0, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS tối giản cho hiệu ứng Scroll Reveal và Modal -->
+  <style>
+    /* Hiệu ứng xuất hiện mượt mà khi cuộn trang */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tùy chỉnh thanh cuộn tinh tế */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(15, 76, 92, 0.25);
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+
+<body class="bg-cream text-charcoal dark:bg-[#111315] dark:text-[#F3F4F6] font-sans antialiased transition-colors duration-300 selection:bg-accent/20 selection:text-accent dark:selection:bg-sky-400/20 dark:selection:text-sky-300">
+
+  <!-- ==================== 1. STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-cream/85 dark:bg-[#111315]/85 border-b border-black/5 dark:border-white/10 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      
+      <!-- Logo chữ cách điệu -->
+      <a href="#" class="group flex items-center gap-2 font-display font-extrabold text-xl tracking-tight">
+        <span class="w-8 h-8 rounded-xl bg-accent dark:bg-sky-500 text-white flex items-center justify-center text-sm shadow-sm group-hover:scale-105 transition-transform">
+          MA
+        </span>
+        <span>minhanh<span class="text-accent dark:text-sky-400">.studio</span></span>
+      </a>
+
+      <!-- Menu giữa (Desktop) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-600 dark:text-neutral-300">
+        <a href="#gioi-thieu" class="hover:text-accent dark:hover:text-sky-400 transition-colors">Giới thiệu</a>
+        <a href="#du-an" class="hover:text-accent dark:hover:text-sky-400 transition-colors">Dự án</a>
+        <a href="#ky-nang" class="hover:text-accent dark:hover:text-sky-400 transition-colors">Kỹ năng</a>
+        <a href="#lien-he" class="hover:text-accent dark:hover:text-sky-400 transition-colors">Liên hệ</a>
+      </nav>
+
+      <!-- Hành động bên phải: Nút Sáng/Tối + CTA Kết nối + Menu Mobile -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Nút chuyển đổi Light / Dark Mode -->
+        <button id="themeToggle" aria-label="Chuyển đổi giao diện Sáng/Tối"
+          class="p-2.5 rounded-xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+          <!-- Icon Mặt trời (hiện ở chế độ tối) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <!-- Icon Mặt trăng (hiện ở chế độ sáng) -->
+          <svg id="moonIcon" class="w-5 h-5 text-neutral-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+
+        <!-- Nút CTA Kết nối -->
+        <a href="#lien-he"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accent-light dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-neutral-950 text-sm font-semibold shadow-sm transition-all hover:-translate-y-0.5">
+          Kết nối
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+
+        <!-- Nút mở Menu Mobile -->
+        <button id="mobileMenuBtn" aria-label="Mở menu điều hướng"
+          class="md:hidden p-2.5 rounded-xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/5">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-black/5 dark:border-white/10 bg-cream dark:bg-[#111315] px-4 py-4 space-y-2">
+      <a href="#gioi-thieu" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 font-medium">Giới thiệu</a>
+      <a href="#du-an" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 font-medium">Dự án</a>
+      <a href="#ky-nang" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 font-medium">Kỹ năng</a>
+      <a href="#lien-he" class="mobile-link block px-4 py-2.5 rounded-xl bg-accent dark:bg-sky-500 text-white dark:text-neutral-950 font-semibold text-center">Kết nối ngay</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION (LANDING PAGE) ==================== -->
+    <section id="gioi-thieu" class="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28 lg:pt-32 lg:pb-36">
+      <!-- Hiệu ứng ánh sáng nền nhẹ -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[360px] rounded-full bg-accent/10 dark:bg-sky-500/10 blur-3xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl reveal">
+          <!-- Nhãn trạng thái có chấm xanh nhấp nháy -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 shadow-sm mb-8">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-300">
+              Đang tìm kiếm cơ hội Thực tập &amp; Dự án mới
+            </span>
+          </div>
+
+          <!-- Tiêu đề lớn ấn tượng -->
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12] text-charcoal dark:text-white mb-6">
+            Digital Marketing,<br />
+            <span class="text-accent dark:text-sky-400">Visual Design</span> &amp; UI/UX
+          </h1>
+
+          <!-- Mô tả ngắn gọn -->
+          <p class="text-base sm:text-lg lg:text-xl text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl mb-10">
+            Xin chào, mình là <strong class="text-charcoal dark:text-white font-semibold">Minh Anh</strong>. Mình kết hợp tư duy sáng tạo, tối ưu trải nghiệm người dùng và sản xuất nội dung số để giúp thương hiệu kể câu chuyện rõ ràng, thẩm mỹ và tạo ra chuyển đổi thực tế.
+          </p>
+
+          <!-- 2 nút hành động -->
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#du-an"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-accent hover:bg-accent-light dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-neutral-950 font-semibold text-sm sm:text-base shadow-soft transition-all hover:-translate-y-0.5">
+              Xem các dự án
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+              </svg>
+            </a>
+
+            <button id="downloadCvBtn" type="button"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white dark:bg-white/5 hover:bg-neutral-100 dark:hover:bg-white/10 text-charcoal dark:text-white border border-black/10 dark:border-white/15 font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              Tải CV / Liên hệ
+            </button>
+          </div>
+        </div>
+
+        <!-- Thanh chỉ số nhanh (Editorial Metrics) -->
+        <div class="reveal mt-16 pt-10 border-t border-black/10 dark:border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6">
+          <div>
+            <p class="font-display font-bold text-2xl sm:text-3xl text-charcoal dark:text-white">12+</p>
+            <p class="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">Dự án cá nhân &amp; CLB</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-2xl sm:text-3xl text-charcoal dark:text-white">35K+</p>
+            <p class="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">Lượt tiếp cận tự nhiên</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-2xl sm:text-3xl text-charcoal dark:text-white">UI/UX</p>
+            <p class="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">Figma &amp; Web cơ bản</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-2xl sm:text-3xl text-charcoal dark:text-white">100%</p>
+            <p class="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-1">Đúng tiến độ &amp; chỉn chu</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. DỰ ÁN NỔI BẬT (PORTFOLIO GRID) ==================== -->
+    <section id="du-an" class="py-20 sm:py-28 bg-white/60 dark:bg-white/[0.02] border-y border-black/5 dark:border-white/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Tiêu đề & Bộ lọc -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-accent dark:text-sky-400">Selected Works</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight mt-2">Dự án nổi bật</h2>
+          </div>
+
+          <!-- Bộ lọc tương tác -->
+          <div id="filterContainer" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium transition-all bg-accent text-white dark:bg-sky-500 dark:text-neutral-950">
+              Tất cả
+            </button>
+            <button data-filter="uiux" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white dark:bg-white/5 text-neutral-600 dark:text-neutral-300 border border-black/10 dark:border-white/10 hover:border-accent dark:hover:border-sky-400">
+              UI/UX &amp; Web
+            </button>
+            <button data-filter="marketing" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white dark:bg-white/5 text-neutral-600 dark:text-neutral-300 border border-black/10 dark:border-white/10 hover:border-accent dark:hover:border-sky-400">
+              Digital Marketing
+            </button>
+            <button data-filter="content" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white dark:bg-white/5 text-neutral-600 dark:text-neutral-300 border border-black/10 dark:border-white/10 hover:border-accent dark:hover:border-sky-400">
+              Content &amp; Video
+            </button>
+          </div>
+        </div>
+
+        <!-- Lưới 4 thẻ dự án -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <!-- Các thẻ dự án sẽ được render bằng JavaScript để đồng bộ hoàn toàn với Modal Case Study -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. KỸ NĂNG & CÔNG CỤ (BENTO GRID) ==================== -->
+    <section id="ky-nang" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-accent dark:text-sky-400">Capabilities</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight mt-2">Kỹ năng &amp; Công cụ</h2>
+          <p class="text-neutral-600 dark:text-neutral-400 mt-3">
+            Sự giao thoa giữa thẩm mỹ thiết kế, tư duy nội dung và công cụ số giúp mình linh hoạt tham gia từ khâu lên ý tưởng đến triển khai thực tế.
+          </p>
+        </div>
+
+        <!-- Bento Grid 3 nhóm -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <!-- Nhóm 1: Thiết kế & UI/UX -->
+          <div class="p-7 rounded-3xl bg-white dark:bg-[#181B1F] border border-black/5 dark:border-white/10 shadow-soft dark:shadow-soft-dark flex flex-col justify-between hover:-translate-y-1 transition-transform">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-accent/10 dark:bg-sky-500/15 text-accent dark:text-sky-400 flex items-center justify-center mb-6">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-2">Thiết kế &amp; UI/UX</h3>
+              <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-6">
+                Xây dựng bố cục trực quan, hệ thống màu sắc đồng bộ và prototype tương tác thân thiện trên cả desktop lẫn mobile.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream dark:bg-white/5 border border-black/5 dark:border-white/10">Figma</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream dark:bg-white/5 border border-black/5 dark:border-white/10">Canva</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream dark:bg-white/5 border border-black/5 dark:border-white/10">Prototyping</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream dark:bg-white/5 border border-black/5 dark:border-white/10">Wireframing</span>
+            </div>
+          </div>
+
+          <!-- Nhóm 2: Nội dung & Video -->
+          <div class="p-7 rounded-3xl bg-white dark:bg-[#181B1F] border border-black/5 dark:border-white/10 shadow-soft dark:shadow-soft-dark flex flex-col justify-between hover:-translate-y-1 transition-transform">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-6">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-2">Nội dung &amp; Video</h3>
+              <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-6">
+                Lên kịch bản ngắn gọn, dựng video nhịp điệu cuốn hút cho TikTok/Reels và biên tập bài viết đúng giọng điệu thương hiệu.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream dark:bg-white/5 border border-black/5 dark:border-white/10">CapCut</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream dark:bg-white/5 border border-black/5 dark:border-white/10">Biên tập nội dung</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream dark:bg-white/5 border border-black/5 dark:border-white/10">Storytelling</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream dark:bg-white/5 border border-black/5 dark:border-white/10">Short-form Video</span>
+            </div>
+          </div>
+
+          <!-- Nhóm 3: Marketing & Công cụ số -->
+          <div class="p-7 rounded-3xl bg-white dark:bg-[#181B1F] border border-black/5 dark:border-white/10 shadow-soft dark:shadow-soft-dark flex flex-col justify-between hover:-translate-y-1 transition-transform">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-6">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-2">Marketing &amp; Công cụ số</h3>
+              <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-6">
+                Lập kế hoạch truyền thông đa kênh, đo lường hiệu quả chiến dịch và tự tay dựng landing page cơ bản để kiểm thử nhanh.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream dark:bg-white/5 border border-black/5 dark:border-white/10">Digital Strategy</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream dark:bg-white/5 border border-black/5 dark:border-white/10">Google Ads</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream dark:bg-white/5 border border-black/5 dark:border-white/10">HTML/CSS cơ bản</span>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cream dark:bg-white/5 border border-black/5 dark:border-white/10">GitHub Pages</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. LIÊN HỆ (CONTACT SECTION) ==================== -->
+    <section id="lien-he" class="py-20 sm:py-28 bg-white/60 dark:bg-white/[0.02] border-t border-black/5 dark:border-white/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+          
+          <!-- Cột trái: Thông tin & Mạng xã hội -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-accent dark:text-sky-400">Get in touch</span>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight mt-2">Cùng tạo nên điều thú vị</h2>
+              <p class="text-neutral-600 dark:text-neutral-400 mt-4 leading-relaxed">
+                Bạn đang tìm kiếm thực tập sinh năng động hay cộng tác viên cho dự án thiết kế &amp; truyền thông sắp tới? Hãy để lại lời nhắn, mình sẽ phản hồi trong vòng 24 giờ.
+              </p>
+            </div>
+
+            <!-- Các nút liên kết mạng xã hội -->
+            <div class="pt-2">
+              <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-3">Kết nối qua</p>
+              <div class="grid grid-cols-2 gap-3">
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+                  class="flex items-center gap-3 p-3.5 rounded-2xl bg-white dark:bg-[#181B1F] border border-black/10 dark:border-white/10 hover:border-accent dark:hover:border-sky-400 transition-colors">
+                  <span class="w-9 h-9 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm">in</span>
+                  <span class="text-sm font-semibold">LinkedIn</span>
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+                  class="flex items-center gap-3 p-3.5 rounded-2xl bg-white dark:bg-[#181B1F] border border-black/10 dark:border-white/10 hover:border-accent dark:hover:border-sky-400 transition-colors">
+                  <span class="w-9 h-9 rounded-xl bg-neutral-900/10 dark:bg-white/10 text-neutral-900 dark:text-white flex items-center justify-center font-bold text-sm">GH</span>
+                  <span class="text-sm font-semibold">GitHub</span>
+                </a>
+                <a href="https://behance.net" target="_blank" rel="noopener noreferrer"
+                  class="flex items-center gap-3 p-3.5 rounded-2xl bg-white dark:bg-[#181B1F] border border-black/10 dark:border-white/10 hover:border-accent dark:hover:border-sky-400 transition-colors">
+                  <span class="w-9 h-9 rounded-xl bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-sm">Bē</span>
+                  <span class="text-sm font-semibold">Behance</span>
+                </a>
+                <button type="button" id="copyEmailBtn"
+                  class="flex items-center gap-3 p-3.5 rounded-2xl bg-white dark:bg-[#181B1F] border border-black/10 dark:border-white/10 hover:border-accent dark:hover:border-sky-400 transition-colors text-left">
+                  <span class="w-9 h-9 rounded-xl bg-accent/10 dark:bg-sky-500/15 text-accent dark:text-sky-400 flex items-center justify-center font-bold text-sm">@</span>
+                  <span class="text-sm font-semibold">Email</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cột phải: Form gửi lời nhắn -->
+          <div class="lg:col-span-7">
+            <form id="contactForm" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#181B1F] border border-black/5 dark:border-white/10 shadow-soft dark:shadow-soft-dark space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block text-sm font-medium mb-2">Tên của bạn</label>
+                  <input type="text" id="name" required placeholder="Nguyễn Văn A"
+                    class="w-full px-4 py-3 rounded-xl bg-cream dark:bg-white/5 border border-black/10 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-sky-400 transition-all text-sm" />
+                </div>
+                <div>
+                  <label for="email" class="block text-sm font-medium mb-2">Email</label>
+                  <input type="email" id="email" required placeholder="ban@congty.com"
+                    class="w-full px-4 py-3 rounded-xl bg-cream dark:bg-white/5 border border-black/10 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-sky-400 transition-all text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label for="message" class="block text-sm font-medium mb-2">Nội dung lời nhắn</label>
+                <textarea id="message" rows="4" required placeholder="Chia sẻ một chút về cơ hội hoặc dự án bạn đang quan tâm..."
+                  class="w-full px-4 py-3 rounded-xl bg-cream dark:bg-white/5 border border-black/10 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-sky-400 transition-all text-sm resize-none"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-accent hover:bg-accent-light dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-neutral-950 font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5">
+                Gửi lời nhắn
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 6. FOOTER ==================== -->
+  <footer class="py-10 border-t border-black/5 dark:border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-neutral-500 dark:text-neutral-400">
+      <p>&copy; <span id="year"></span> Minh Anh Studio. All rights reserved.</p>
+      <p class="inline-flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        Hosted on <strong class="text-charcoal dark:text-neutral-200 font-medium">GitHub Pages</strong>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL CHI TIẾT DỰ ÁN (CASE STUDY) ==================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true">
+    <div id="modalContent" class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-cream dark:bg-[#181B1F] border border-black/10 dark:border-white/10 shadow-2xl transform scale-95 transition-transform duration-300">
+      <!-- Nút đóng Modal -->
+      <button id="closeModalBtn" aria-label="Đóng cửa sổ"
+        class="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/80 dark:bg-black/40 hover:bg-white dark:hover:bg-black/60 text-charcoal dark:text-white backdrop-blur-md transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Ảnh minh họa đầu Modal -->
+      <div id="modalVisual" class="w-full h-56 sm:h-64 overflow-hidden"></div>
+
+      <!-- Nội dung Case Study -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <div>
+          <span id="modalCategory" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-accent/10 dark:bg-sky-500/15 text-accent dark:text-sky-400 mb-3"></span>
+          <h3 id="modalTitle" class="font-display font-bold text-2xl sm:text-3xl leading-snug"></h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-white dark:bg-white/5 border border-black/5 dark:border-white/10">
+            <p class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1">Vai trò</p>
+            <p id="modalRole" class="text-sm font-medium"></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-white/5 border border-black/5 dark:border-white/10">
+            <p class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-1">Công cụ sử dụng</p>
+            <p id="modalTools" class="text-sm font-medium"></p>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
+          <div>
+            <h4 class="font-display font-bold text-charcoal dark:text-white mb-1">Mục tiêu dự án</h4>
+            <p id="modalObjective"></p>
+          </div>
+          <div class="p-5 rounded-2xl bg-accent/5 dark:bg-sky-500/10 border border-accent/15 dark:border-sky-400/20">
+            <h4 class="font-display font-bold text-accent dark:text-sky-400 mb-1">Kết quả đạt được</h4>
+            <p id="modalResult" class="text-charcoal dark:text-neutral-200 font-medium"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-charcoal dark:bg-white text-white dark:text-charcoal shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastMessage" class="text-sm font-medium"></span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. Dữ liệu 4 dự án mẫu kèm minh họa SVG thẩm mỹ (không bao giờ lỗi link ảnh)
+    const projectsData = [
+      {
+        id: 1,
+        category: 'uiux',
+        categoryLabel: 'UI/UX & Web',
+        title: 'Thiết kế Landing Page & Prototype tương tác',
+        tags: ['Figma', 'HTML/CSS', 'UI/UX'],
+        shortDesc: 'Xây dựng giao diện giới thiệu ứng dụng học ngoại ngữ với trải nghiệm đăng ký mượt mà và tối ưu tỷ lệ chuyển đổi.',
+        role: 'UI/UX Designer & Front-end cơ bản',
+        tools: 'Figma, HTML5, Tailwind CSS',
+        objective: 'Tái thiết kế trang đích (Landing Page) cho sản phẩm công nghệ giáo dục nhằm giảm tỷ lệ thoát trang trên điện thoại và làm nổi bật lộ trình học thử miễn phí.',
+        result: 'Hoàn thiện bộ Design System gồm 25+ component, prototype tương tác hoàn chỉnh và tăng 32% lượt nhấp vào nút đăng ký học thử trong bài kiểm thử người dùng (Usability Testing).',
+        visual: `
+          <div class="w-full h-full bg-gradient-to-br from-[#0F4C5C] via-[#1A6B80] to-[#2C8C99] p-6 flex items-center justify-center relative overflow-hidden">
+            <div class="w-full max-w-[260px] bg-white/95 rounded-2xl shadow-xl p-4 transform group-hover:scale-105 transition-transform duration-500">
+              <div class="flex items-center gap-1.5 mb-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              </div>
+              <div class="h-3 w-2/3 bg-slate-800 rounded-full mb-2"></div>
+              <div class="h-2 w-full bg-slate-200 rounded-full mb-1.5"></div>
+              <div class="h-2 w-4/5 bg-slate-200 rounded-full mb-4"></div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="h-14 rounded-xl bg-teal-50 border border-teal-100 p-2">
+                  <div class="w-5 h-5 rounded-lg bg-[#0F4C5C]/20 mb-1"></div>
+                  <div class="h-1.5 w-10 bg-teal-700/30 rounded"></div>
+                </div>
+                <div class="h-14 rounded-xl bg-amber-50 border border-amber-100 p-2">
+                  <div class="w-5 h-5 rounded-lg bg-amber-500/20 mb-1"></div>
+                  <div class="h-1.5 w-10 bg-amber-700/30 rounded"></div>
+                </div>
+              </div>
+            </div>
+          </div>`
+      },
+      {
+        id: 2,
+        category: 'content',
+        categoryLabel: 'Content & Video',
+        title: 'Chiến dịch Social Media & Video ngắn',
+        tags: ['CapCut', 'Instagram/TikTok', 'Storytelling'],
+        shortDesc: 'Chuỗi 15 video ngắn dạng vlog & tips giúp thương hiệu cà phê địa phương tiếp cận tệp khách hàng Gen Z.',
+        role: 'Content Creator & Video Editor',
+        tools: 'CapCut, Notion, Instagram Reels, TikTok',
+        objective: 'Xây dựng nhận diện thương hiệu gần gũi cho quán cà phê mới ra mắt thông qua nội dung video ngắn có tính giải trí và bắt kịp xu hướng âm thanh.',
+        result: 'Đạt hơn 45.000 lượt xem tự nhiên trong tháng đầu tiên, tỷ lệ tương tác trung bình 8.4% và thu hút hơn 600 lượt lưu bài viết ghé quán.',
+        visual: `
+          <div class="w-full h-full bg-gradient-to-br from-[#2B2D42] via-[#3D405B] to-[#E07A5F] p-6 flex items-center justify-center relative overflow-hidden">
+            <div class="w-36 h-48 bg-neutral-900 rounded-3xl border-4 border-white/20 shadow-2xl p-3 flex flex-col justify-between transform group-hover:scale-105 transition-transform duration-500">
+              <div class="flex justify-between items-center">
+                <span class="px-2 py-0.5 rounded-full bg-white/15 text-[9px] text-white font-semibold">REELS</span>
+                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+              </div>
+              <div class="mx-auto w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                <svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="space-y-1.5">
+                <div class="h-2 w-20 bg-white/80 rounded-full"></div>
+                <div class="h-1.5 w-14 bg-white/40 rounded-full"></div>
+              </div>
+            </div>
+          </div>`
+      },
+      {
+        id: 3,
+        category: 'marketing',
+        categoryLabel: 'Digital Marketing',
+        title: 'Bộ nhận diện sự kiện & Ấn phẩm truyền thông',
+        tags: ['Canva', 'Visual Design', 'Branding'],
+        shortDesc: 'Thiết kế Key Visual, poster, khung avatar và ấn phẩm mạng xã hội cho chuỗi workshop hướng nghiệp sinh viên.',
+        role: 'Visual Designer',
+        tools: 'Canva Pro, Figma, Typography',
+        objective: 'Tạo hệ thống hình ảnh đồng bộ, hiện đại và dễ nhận diện trên nhiều nền tảng (Facebook, Instagram, Backdrop sự kiện) trong thời gian gấp rút.',
+        result: 'Hoàn thành bộ 20+ ấn phẩm đúng tiến độ, giúp bài đăng mở đơn đạt hơn 300 lượt chia sẻ và lấp đầy 100% số ghế tham dự trước thời hạn 4 ngày.',
+        visual: `
+          <div class="w-full h-full bg-gradient-to-br from-[#EAE2B7] via-[#FCBF49] to-[#F77F00] p-6 flex items-center justify-center relative overflow-hidden">
+            <div class="grid grid-cols-2 gap-3 w-full max-w-[250px] transform group-hover:scale-105 transition-transform duration-500">
+              <div class="col-span-2 bg-charcoal text-cream rounded-2xl p-4 shadow-lg">
+                <div class="text-[10px] uppercase tracking-widest text-amber-400 font-bold">KEY VISUAL 2026</div>
+                <div class="font-display font-bold text-lg leading-tight mt-1">Creative Career Day</div>
+              </div>
+              <div class="bg-white/90 rounded-2xl p-3 shadow-md">
+                <div class="w-6 h-6 rounded-full bg-[#F77F00] mb-2"></div>
+                <div class="h-2 w-12 bg-neutral-800 rounded"></div>
+              </div>
+              <div class="bg-white/90 rounded-2xl p-3 shadow-md">
+                <div class="w-6 h-6 rounded-full bg-[#0F4C5C] mb-2"></div>
+                <div class="h-2 w-14 bg-neutral-800 rounded"></div>
+              </div>
+            </div>
+          </div>`
+      },
+      {
+        id: 4,
+        category: 'marketing',
+        categoryLabel: 'Digital Marketing',
+        title: 'Chiến lược truyền thông thương hiệu số',
+        tags: ['Google Ads', 'Strategy', 'Analytics'],
+        shortDesc: 'Lập kế hoạch truyền thông đa kênh, phân tích chân dung khách hàng và tối ưu quảng cáo tìm kiếm cho thương hiệu mỹ phẩm thuần chay.',
+        role: 'Digital Marketing Intern',
+        tools: 'Google Ads, Google Analytics, Meta Business Suite',
+        objective: 'Xây dựng phễu tiếp thị từ nhận biết đến chuyển đổi với ngân sách tối ưu, tập trung vào nhóm từ khóa có ý định mua hàng cao.',
+        result: 'Giảm 18% chi phí trên mỗi lượt nhấp (CPC) sau 3 tuần tối ưu mẫu quảng cáo và đạt tỷ lệ chuyển đổi (CR) 4.2% trên trang sản phẩm.',
+        visual: `
+          <div class="w-full h-full bg-gradient-to-br from-[#1E293B] via-[#0F172A] to-[#0F4C5C] p-6 flex items-center justify-center relative overflow-hidden">
+            <div class="w-full max-w-[260px] bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-white shadow-xl transform group-hover:scale-105 transition-transform duration-500">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-medium text-sky-300">Campaign Growth</span>
+                <span class="text-xs font-bold text-emerald-400">+38.4%</span>
+              </div>
+              <div class="flex items-end gap-2.5 h-20">
+                <div class="flex-1 bg-white/20 rounded-t-lg h-1/3"></div>
+                <div class="flex-1 bg-white/30 rounded-t-lg h-1/2"></div>
+                <div class="flex-1 bg-sky-400/60 rounded-t-lg h-2/3"></div>
+                <div class="flex-1 bg-sky-400 rounded-t-lg h-5/6"></div>
+                <div class="flex-1 bg-emerald-400 rounded-t-lg h-full"></div>
+              </div>
+            </div>
+          </div>`
+      }
+    ];
+
+    // 2. Render danh sách dự án & xử lý bộ lọc
+    const projectsGrid = document.getElementById('projectsGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all'
+        ? projectsData
+        : projectsData.filter(p => p.category === filter);
+
+      projectsGrid.innerHTML = filtered.map(project => `
+        <article onclick="openModal(${project.id})"
+          class="group cursor-pointer rounded-3xl bg-white dark:bg-[#181B1F] border border-black/5 dark:border-white/10 overflow-hidden shadow-soft dark:shadow-soft-dark hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
+          <!-- Khu vực ảnh minh họa -->
+          <div class="h-56 sm:h-60 w-full overflow-hidden">
+            ${project.visual}
+          </div>
+          <!-- Nội dung thẻ -->
+          <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-accent dark:text-sky-400">${project.categoryLabel}</span>
+                <span class="text-xs text-neutral-400 group-hover:text-accent dark:group-hover:text-sky-400 transition-colors inline-flex items-center gap-1 font-medium">
+                  Xem Case Study
+                  <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                  </svg>
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-2.5 group-hover:text-accent dark:group-hover:text-sky-400 transition-colors">
+                ${project.title}
+              </h3>
+              <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-5">
+                ${project.shortDesc}
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${project.tags.map(tag => `
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-cream dark:bg-white/5 text-neutral-600 dark:text-neutral-300 border border-black/5 dark:border-white/10">
+                  ${tag}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white dark:bg-white/5 text-neutral-600 dark:text-neutral-300 border border-black/10 dark:border-white/10 hover:border-accent dark:hover:border-sky-400';
+        });
+        btn.className = 'filter-btn active px-4 py-2 rounded-xl text-sm font-medium transition-all bg-accent text-white dark:bg-sky-500 dark:text-neutral-950';
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Render mặc định tất cả dự án
+    renderProjects('all');
+
+    // 3. Xử lý Modal Case Study
+    const modal = document.getElementById('projectModal');
+    const modalContent = document.getElementById('modalContent');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    window.openModal = function(id) {
+      const project = projectsData.find(p => p.id === id);
+      if (!project) return;
+
+      document.getElementById('modalVisual').innerHTML = project.visual;
+      document.getElementById('modalCategory').textContent = project.categoryLabel;
+      document.getElementById('modalTitle').textContent = project.title;
+      document.getElementById('modalRole').textContent = project.role;
+      document.getElementById('modalTools').textContent = project.tools;
+      document.getElementById('modalObjective').textContent = project.objective;
+      document.getElementById('modalResult').textContent = project.result;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      requestAnimationFrame(() => {
+        modal.classList.remove('opacity-0');
+        modalContent.classList.remove('scale-95');
+        modalContent.classList.add('scale-100');
+      });
+    };
+
+    function closeModal() {
+      modal.classList.add('opacity-0');
+      modalContent.classList.remove('scale-100');
+      modalContent.classList.add('scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }, 250);
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // 4. Chuyển đổi Light / Dark Mode
+    const themeToggle = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+    const htmlEl = document.documentElement;
+
+    function updateThemeIcons(isDark) {
+      if (isDark) {
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      } else {
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      }
+    }
+
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+      htmlEl.classList.add('dark');
+      updateThemeIcons(true);
+    } else {
+      updateThemeIcons(false);
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      updateThemeIcons(isDark);
+    });
+
+    // 5. Menu Mobile
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 6. Toast Notification
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3200);
+    }
+
+    // Xử lý Form liên hệ
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      showToast(`Cảm ơn ${name}! Lời nhắn của bạn đã được gửi thành công.`);
+      e.target.reset();
+    });
+
+    // Nút Tải CV / Liên hệ
+    document.getElementById('downloadCvBtn').addEventListener('click', () => {
+      showToast('Đã sẵn sàng! Bạn có thể gắn link file CV PDF của mình tại đây.');
+      document.getElementById('lien-he').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Nút Sao chép Email
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'minhanh.studio@example.com';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Đã sao chép email: minhanh.studio@example.com');
+    });
+
+    // 7. Hiệu ứng Scroll Reveal bằng IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // Tự động cập nhật năm bản quyền
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
